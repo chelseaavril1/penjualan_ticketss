@@ -147,6 +147,13 @@
                                 </a>
                             </li>
 
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.chat.*') ? 'bb-link-active' : '' }}"
+                                    href="{{ route('admin.chat.index') }}">
+                                    Chat <span id="chatUnreadBadge" class="badge bg-danger ms-1" style="display: none;"></span>
+                                </a>
+                            </li>
+
                             <li class="nav-item d-none d-lg-block">
                                 <span class="text-white-50 mx-2">|</span>
                             </li>
@@ -285,6 +292,41 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
+
+    {{-- Chat Unread Badge Script --}}
+    @auth
+        @if(auth()->user()->role === 'admin')
+            <script>
+                function updateChatUnreadBadge() {
+                    fetch('{{ route("admin.chat.unread.count") }}')
+                        .then(response => response.json())
+                        .then(data => {
+                            const badge = document.getElementById('chatUnreadBadge');
+                            if (data.count > 0) {
+                                badge.textContent = data.count > 99 ? '99+' : data.count;
+                                badge.style.display = 'inline';
+                            } else {
+                                badge.style.display = 'none';
+                            }
+                        })
+                        .catch(error => console.error('Error fetching unread count:', error));
+                }
+
+                // Update badge on page load and every 30 seconds
+                document.addEventListener('DOMContentLoaded', updateChatUnreadBadge);
+                setInterval(updateChatUnreadBadge, 30000);
+            </script>
+        @endif
+    @endauth
+
+    {{-- Floating Chat Button for Users --}}
+    @auth
+        @if(auth()->user()->role !== 'admin')
+            <a href="{{ route('chat.index') }}" class="btn btn-success rounded-circle position-fixed bottom-0 end-0 m-4 shadow-lg" style="width: 60px; height: 60px; z-index: 1050;" title="Chat dengan Admin">
+                <i class="bi bi-chat-dots-fill fs-4 text-white"></i>
+            </a>
+        @endif
+    @endauth
 </body>
 
 </html>

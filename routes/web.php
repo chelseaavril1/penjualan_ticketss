@@ -15,6 +15,10 @@ use App\Http\Controllers\AdminJalurController;
 use App\Http\Controllers\AdminPemesananController;
 use App\Http\Controllers\AdminRedeemController;
 use App\Http\Controllers\AdminMonitoringController;
+use App\Http\Controllers\AdminChatController;
+use App\Http\Controllers\ChatController;
+
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -44,6 +48,11 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/pemesanan/{pemesanan}/bayar', [PembayaranController::class, 'form'])->name('pemesanan.bayar');
     Route::post('/pemesanan/{pemesanan}/bayar', [PembayaranController::class, 'submit'])->name('pemesanan.bayar.submit');
+
+    // Chat routes for user
+    Route::get('/chat', [ChatController::class, 'index'])->name('chat.index');
+    Route::get('/chat/{chat}', [ChatController::class, 'show'])->name('chat.show');
+    Route::post('/chat/{chat}/send', [ChatController::class, 'sendMessage'])->name('chat.send');
 });
 
 // admin
@@ -62,4 +71,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('/monitoring', [AdminMonitoringController::class, 'index'])->name('monitoring.index');
     Route::put('/monitoring/{pemesanan}/kembali', [AdminMonitoringController::class, 'markKembali'])->name('monitoring.kembali');
+
+    // Admin chat routes
+    Route::get('/chat', [AdminChatController::class, 'index'])->name('chat.index');
+    Route::get('/chat/{chat}', [AdminChatController::class, 'show'])->name('chat.show');
+    Route::post('/chat/{chat}/send', [AdminChatController::class, 'sendMessage'])->name('chat.send');
+    Route::post('/chat/{chat}/close', [AdminChatController::class, 'closeChat'])->name('chat.close');
+    Route::get('/chat/unread/count', [AdminChatController::class, 'getUnreadCount'])->name('chat.unread.count');
 });

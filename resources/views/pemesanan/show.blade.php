@@ -12,6 +12,22 @@
             box-shadow: 0 10px 25px rgba(15, 30, 100, .18);
         }
 
+        .chat-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .chat-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+        }
+
         .card-soft {
             border: none;
             border-radius: 14px;
@@ -104,18 +120,21 @@
 
     {{-- HEADER --}}
     <div class="hero-mini">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <div>
-                <div class="fw-bold" style="font-size: 1.4rem;">🧾 Detail Pemesanan</div>
-                <div class="opacity-75">Pantau status verifikasi, pembayaran, dan pendakian.</div>
-            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div>
+                    <div class="fw-bold" style="font-size: 1.4rem;">🧾 Detail Pemesanan</div>
+                    <div class="opacity-75">Pantau status verifikasi, pembayaran, dan pendakian.</div>
+                </div>
 
-            <div class="d-flex flex-wrap gap-2">
-                <span class="pill">🛣️ <b>{{ $pemesanan->jalur->nama_jalur }}</b></span>
-                <span class="pill">📅 <b>{{ $pemesanan->tanggal_pendakian->format('d M Y') }}</b></span>
-                <span class="pill">👥 <b>{{ $pemesanan->jumlah_anggota }}</b> orang</span>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <a href="{{ route('chat.index') }}" class="btn btn-success btn-sm px-3" title="Chat dengan Admin">
+                        <i class="bi bi-chat-dots me-1"></i> Chat Admin
+                    </a>
+                    <span class="pill">🛣️ <b>{{ $pemesanan->jalur->nama_jalur }}</b></span>
+                    <span class="pill">📅 <b>{{ $pemesanan->tanggal_pendakian->format('d M Y') }}</b></span>
+                    <span class="pill">👥 <b>{{ $pemesanan->jumlah_anggota }}</b> orang</span>
+                </div>
             </div>
-        </div>
     </div>
 
     <div class="row g-3">
@@ -203,6 +222,15 @@
                         </div>
                     @endif
 
+                    {{-- QR CODE --}}
+                    <div class="mt-3 text-center">
+                        <div class="fw-bold mb-2">📱 Scan QR Code untuk Akses di HP</div>
+                        <img src="{{ $qrCode }}" alt="QR Code" style="max-width: 150px; height: auto;">
+                        <div class="text-muted small mt-1">
+                            Scan kode QR ini dengan kamera HP untuk membuka halaman detail pemesanan.
+                        </div>
+                    </div>
+
                     {{-- REJECT --}}
                     @if ($pemesanan->status_verifikasi === 'rejected' && $pemesanan->reject_reason)
                         <div class="alert alert-danger mt-3">
@@ -215,8 +243,8 @@
                     @if ($pemesanan->metode_pembayaran === 'online_tf')
                         <div class="alert alert-info mt-3">
                             <div class="fw-bold mb-1">💳 Instruksi Transfer</div>
-                            <div class="small">Transfer ke: <b>BCA 1234567890 a/n Basecamp Buthak</b> (contoh).</div>
-                            <div class="small">Setelah transfer, upload bukti pembayaran untuk diverifikasi admin.</div>
+                            <div class="small">Transfer ke: <b>BCA,BRI,DANA 1234567890 a/n Basecamp Buthak</b> </div>
+                            <div class="small">Setelah transfer, upload bukti pembayaran disini untuk diverifikasi admin.</div>
                         </div>
 
                         <div class="d-flex gap-2 flex-wrap">
